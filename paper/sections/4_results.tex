@@ -4,7 +4,7 @@
 
 为兼顾漏检和误检，实验在置信度阈值 0.25 下按验证集 \Fscore{} 选择提亮指数。图~\ref{fig:score}~(a) 中，\ensuremath{\gamma} 取 0.70、0.50 和 0.35 时，\Fscore{} 分别为 61.68\%、59.72\% 和 56.72\%。测试集据此采用 \ensuremath{\gamma} = 0.70 与原图配对。\par
 
-\begin{center}\includegraphics[width=0.98\linewidth]{figures/scores.pdf}
+\begin{center}\includegraphics[width=0.98\linewidth]{figures/scores.png}
 \captionof{figure}{验证集上的提亮强度选择与测试集上的检测表现。两组采用相同的置信度和 IoU 阈值。}\label{fig:score}\end{center}
 
 提亮强度越大，验证集上通过筛选的正确检测框越少。原图检出 485 个目标，三档提亮依次检出 474、450 和 407 个。\ensuremath{\gamma} = 0.70 时，误检从 320 个减至 293 个，抵消了少检出 11 个目标对 \Fscore{} 的影响，最终 \Fscore{} 比原图高 0.09 个百分点。\par

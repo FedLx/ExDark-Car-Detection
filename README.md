@@ -2,7 +2,7 @@
 
 本项目在 ExDark 上使用预训练 YOLOv8n，比较原图与 Gamma 提亮图的汽车检测结果。实验在验证集选择 Gamma 指数，在测试集比较误检、漏检及逐目标检出状态。
 
-- [课程报告（PDF）](低光汽车检测课程设计报告.pdf) · [Word](低光汽车检测课程设计报告.docx) · [LaTeX 源码包](低光汽车检测-LaTeX源码.zip)
+- [LaTeX 源码](paper/main.tex) · [LaTeX 源码包](低光汽车检测-LaTeX源码.zip)
 - [实验记录](课程设计方案与实验记录.md) · [指标表](results/metrics.csv) · [逐目标配对汇总](results/paired.json)
 - 推理入口为 `experiment.py`，统计绘图入口为 `plot_results.py`。
 
