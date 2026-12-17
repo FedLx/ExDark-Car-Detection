@@ -1,0 +1,11 @@
+{
+  "python": "3.10.20",
+  "torch": "2.11.0+cu128",
+  "opencv": "5.0.0",
+  "numpy": "2.2.6",
+  "ultralytics": "8.4.90",
+  "device": "0",
+  "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "selected_gamma": 0.7
+}

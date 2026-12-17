@@ -1,0 +1,41 @@
+\section{数据与实验方法}
+
+\subsection{数据集划分与汽车标注}
+
+实验沿用 ExDark 的公开划分\cite{loh2019exdark}，从全部 12 个图像类别中提取 Car 标注框。表~\ref{tab:data}~中，验证集用于选择提亮指数，测试集用于逐目标配对。模型直接使用预训练权重，训练集的 3,000 张图像不参与选参和评估。\par
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+
+\captionof{table}{ExDark 验证集与测试集中的汽车标注}\label{tab:data}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}\toprule
+
+划分 & 图像数 & 有汽车标注 & 无汽车标注 & 汽车框数 \\\midrule
+
+验证集 & 1800 & 353 & 1447 & 770 \\
+
+测试集 & 2563 & 412 & 2151 & 919 \\
+
+\bottomrule\end{tabular*}\end{center}
+
+测试集中有 412 张图像含汽车标注，其中 238 张来自汽车目录，174 张来自其他目录。其余 2,151 张图像提供了统计误检的背景样本。按现有标注计分时，这些图像上的汽车预测框都计为误检。\par
+
+\subsection{Gamma 变换与模型推理}
+
+式~\eqref{eq:gamma}~将每个颜色通道的 8 位输入值 x 映射为输出值 y。\ensuremath{\gamma} = 1 对应原图，\ensuremath{\gamma} 在 0 和 1 之间时提高中间灰度。以 \ensuremath{\gamma} = 0.70 为例，输入值 32 和 192 分别映射为 60 和 209，增量分别为 28 和 17 个灰度级。\par
+
+\begin{equation}\label{eq:gamma}
+y=\operatorname{round}\left[255\left(\frac{x}{255}\right)^{\gamma}\right],\quad x\in\{0,\ldots,255\}.
+\end{equation}
+
+每个指数对应一张含 256 项的查找表。三个通道分别查表后，图像按原宽高比缩放并填充至 640 \ensuremath{\times} 640 像素。Ultralytics YOLOv8n\cite{ultralytics2023yolov8} 每批处理 8 张图像，输出 car 类预测框。非极大值抑制的交并比阈值为 0.70，每图最多保留 300 个框。\par
+
+\subsection{预测框匹配与评价指标}
+
+按置信度从高到低，将各预测框与图内尚未匹配的标注框配对。每个预测框优先匹配交并比（IoU）最大的标注框。两框的 IoU 达到 0.50 即计为正确检出（TP）。未匹配的预测框计为误检（FP），未匹配的标注框计为漏检（FN）。式~\eqref{eq:metrics}~用全体图像的累计计数计算精确率 P、召回率 R 及其调和平均值 \Fscore{}。\par
+
+\begin{equation}\label{eq:metrics}
+P=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\quad R=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\quad F_1=\frac{2PR}{P+R}.
+\end{equation}
+
+实验保留置信度超过 0.099 的候选框，供不同阈值下的配对分析使用。推理环境为 NVIDIA GeForce RTX 5070 Laptop GPU、Python 3.10.20、PyTorch 2.11.0+cu128、Ultralytics 8.4.90 和 OpenCV 5.0.0。\par

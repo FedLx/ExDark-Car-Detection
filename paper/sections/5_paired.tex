@@ -1,0 +1,32 @@
+\section{提亮前后的逐目标配对分析}
+
+\subsection{新增检出与新增漏检统计}
+
+以图像名和图内标注序号识别同一个目标。表~\ref{tab:pairs}~显示，在 919 个汽车标注中，507 个在两组中均被检出，335 个在两组中均被漏检，其余 77 个的检出状态发生变化。\par
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+
+\captionof{table}{同一汽车标注在两种输入下的检出状态（单位为个）}\label{tab:pairs}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}\toprule
+
+原图状态 & 提亮后检出 & 提亮后漏检 & 合计 \\\midrule
+
+检出 & 507 & 39 & 546 \\
+
+漏检 & 38 & 335 & 373 \\
+
+合计 & 545 & 374 & 919 \\
+
+\bottomrule\end{tabular*}\end{center}
+
+提亮找回了原图中 373 个漏检目标的 10.19\%（38 个），同时使原先检出的 546 个目标中有 7.14\%（39 个）转为漏检。两者相抵，漏检总数从 373 个变为 374 个。\par
+
+\subsection{候选框置信度与检出状态变化}
+
+在 38 个新增检出和 39 个新增漏检中，分别有 29 个和 27 个目标在漏检时仍有 IoU 达标、置信度处于 [0.10, 0.25) 的候选框。合计 56 个目标（占 77 个的 72.73\%）在两种输入下均有匹配框，分数分处阈值两侧。\par
+
+\begin{center}\includegraphics[width=150mm]{figures/cases_crossing.png}
+\captionof{figure}{置信度跨过 0.25 阈值的两个案例\cite{loh2019exdark}。青色虚线表示标注框，蓝色和橙色实线分别表示通过筛选的正确检出框和误检框。}\label{fig:cases}\end{center}
+
+图~\ref{fig:cases}~(a) 中，IoU 从 0.954 变为 0.956，置信度从 0.226 升至 0.294，汽车由漏检转为检出。图~\ref{fig:cases}~(b) 中，IoU 从 0.859 升至 0.917，置信度却从 0.693 降至 0.141。分数为 0.319 的重复框也随之消失，同一张图上多了一个漏检，少了一个误检。\par

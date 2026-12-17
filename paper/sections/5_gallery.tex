@@ -1,0 +1,8 @@
+\subsection{持续检出、持续漏检与误检变化示例}
+
+图~\ref{fig:gallery}~(a) 中，汽车检测框的置信度从 0.669 变为 0.653，均高于 0.25。图~\ref{fig:gallery}~(b) 中，提亮后车身周围的背景变亮，两组均未输出汽车检测框。这两种情形分别对应表~\ref{tab:pairs}~中两组均检出和两组均漏检的目标。\par
+
+\begin{center}\includegraphics[width=163mm]{figures/cases_gallery.png}
+\captionof{figure}{ExDark 测试集中的四组对照\cite{loh2019exdark}。青色虚线表示标注框，蓝色实线表示正确检出（TP），橙色实线表示误检（FP）。框上数字为置信度，显示阈值为 0.25。}\label{fig:gallery}\end{center}
+
+图~\ref{fig:gallery}~(c) 和 (d) 均无汽车标注。提亮后，前者分数为 0.442 的误检框消失，后者新增一个分数为 0.313 的误检框。表~\ref{tab:main}~中的误检净减少量包含这两种方向相反的变化。\par

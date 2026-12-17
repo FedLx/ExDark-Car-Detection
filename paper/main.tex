@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+% Compile with latexmk -xelatex main.tex or XeLaTeX, BibTeX, XeLaTeX twice.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=14pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,amsmath,booktabs,caption,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\input{math_commands}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 深度学习课程设计}
+\fancyhead[R]{\small 2026 年秋季}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\raggedright\heiti\fontsize{15}{20}\selectfont,number=\arabic{section},name={,},beforeskip=9pt,afterskip=5pt},
+subsection={format=\raggedright\heiti\fontsize{12.5}{17}\selectfont,beforeskip=7pt,afterskip=4pt}}
+\linespread{1.015}
+\captionsetup{hypcap=false,font=small,labelsep=quad,skip=4pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\fontsize{11.5}{19.8}\selectfont
+\fontsize{11.5}{21}\selectfont
+\input{sections/0_abstract}
+\fontsize{11.5}{21}\selectfont
+\input{sections/1_introduction}
+\fontsize{11.5}{21}\selectfont
+\input{sections/2_related_work}
+\clearpage
+\fontsize{11.5}{19.3}\selectfont
+\input{sections/3_method}
+\clearpage
+\fontsize{11.5}{20}\selectfont
+\input{sections/4_results}
+\clearpage
+\fontsize{11.5}{20.5}\selectfont
+\input{sections/5_paired}
+\clearpage
+\fontsize{11.5}{20.5}\selectfont
+\input{sections/5_gallery}
+\clearpage
+\fontsize{11.5}{19.0}\selectfont
+\input{sections/6_discussion}
+\end{document}

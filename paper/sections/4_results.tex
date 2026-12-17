@@ -1,0 +1,30 @@
+\section{Gamma 指数选择与检测结果}
+
+\subsection{验证集上不同 Gamma 指数的比较}
+
+为兼顾漏检和误检，实验在置信度阈值 0.25 下按验证集 \Fscore{} 选择提亮指数。图~\ref{fig:score}~(a) 中，\ensuremath{\gamma} 取 0.70、0.50 和 0.35 时，\Fscore{} 分别为 61.68\%、59.72\% 和 56.72\%。测试集据此采用 \ensuremath{\gamma} = 0.70 与原图配对。\par
+
+\begin{center}\includegraphics[width=0.98\linewidth]{figures/scores.pdf}
+\captionof{figure}{验证集上的提亮强度选择与测试集上的检测表现。两组采用相同的置信度和 IoU 阈值。}\label{fig:score}\end{center}
+
+提亮强度越大，验证集上通过筛选的正确检测框越少。原图检出 485 个目标，三档提亮依次检出 474、450 和 407 个。\ensuremath{\gamma} = 0.70 时，误检从 320 个减至 293 个，抵消了少检出 11 个目标对 \Fscore{} 的影响，最终 \Fscore{} 比原图高 0.09 个百分点。\par
+
+\subsection{测试集上原图与提亮图的检测结果对比}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+
+\captionof{table}{置信度阈值为 0.25 时的汽车检测结果}\label{tab:main}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}\toprule
+
+输入 & 正确检出 & 误检 & 漏检 & 精确率 & 召回率 & \Fscore{} \\\midrule
+
+原图 & 546 & 285 & 373 & 65.70\% & 59.41\% & 62.40\% \\
+
+提亮图 & 545 & 266 & 374 & 67.20\% & 59.30\% & 63.01\% \\
+
+\bottomrule\end{tabular*}\end{center}
+
+提亮后，模型输出的汽车预测框从 831 个减至 811 个。表~\ref{tab:main}~显示，误检净减少 19 个，正确检出净减少 1 个。误检占全部预测框的比例随之降低，精确率从 65.70\% 提高至 67.20\%。同一批标注上的召回率从 59.41\% 变为 59.30\%。\par
+
+在无汽车标注的图像上，误检从 78 个减至 67 个。在含汽车标注的图像上，误检从 207 个减至 199 个。两类场景的误检分别减少 11 个和 8 个。\par

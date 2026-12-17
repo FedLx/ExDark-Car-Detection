@@ -1,0 +1,46 @@
+\section{置信度阈值对检测结果的影响}
+
+\subsection{不同阈值下的漏检与误检对比}
+
+固定提亮指数 \ensuremath{\gamma} = 0.70，按三个置信度阈值筛选同一批候选框。表~\ref{tab:threshold}~中，阈值为 0.10 时，提亮找回 33 个目标，新增 37 个漏检，漏检净增 4 个。阈值为 0.40 时，提亮找回 42 个目标，新增 34 个漏检，漏检净减 8 个，误检增加 2 个。\par
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+
+\captionof{table}{不同置信度阈值下的漏检、误检与 \Fscore{}}\label{tab:threshold}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}\toprule
+
+阈值 & 原图漏检 & 提亮漏检 & 原图误检 & 提亮误检 & 原图 \Fscore{} & 提亮 \Fscore{} \\\midrule
+
+0.10 & 273 & 277 & 962 & 973 & 51.13\% & 50.67\% \\
+
+0.25 & 373 & 374 & 285 & 266 & 62.40\% & 63.01\% \\
+
+0.40 & 467 & 459 & 109 & 111 & 61.08\% & 61.74\% \\
+
+\bottomrule\end{tabular*}\end{center}
+
+\subsection{召回率与 \Fscore{} 的配对差值及置信区间}
+
+主阈值 0.25 下，提亮组与原图组的召回率相差 \ensuremath{-}0.11 个百分点，95\% 置信区间为 [\ensuremath{-}1.96, 1.75] 个百分点。\Fscore{} 相差 +0.61 个百分点，95\% 置信区间为 [\ensuremath{-}1.04, 2.23] 个百分点。两个区间均包含零，样本中的差异也可能来自测试图像的抽样波动。\par
+
+置信区间采用配对自助法估计\cite{efron1979bootstrap}。每次有放回地抽取 2,563 张图像，两组共用图像索引，保留同一图像内各目标的关联。以 20261216 为随机种子，重复抽样 2,000 次，取两组指标差值的第 2.5 和第 97.5 百分位数作为区间端点。\par
+
+\subsection{结论}
+
+在 ExDark 测试集上，置信度阈值为 0.25 时，Gamma 提亮使 YOLOv8n 的误检减少 19 个，漏检从 373 个增至 374 个。提亮找回的 38 个目标与新增的 39 个漏检几乎抵消。其中 56 个目标在两种输入下都有定位达标的候选框，置信度跨过阈值改变了最终判定。\par
+
+因此，评估提亮对汽车筛查的价值，需要同时考虑检测阈值。若人工复核量受限，可在验证集上为两种输入分别选择满足相同误报预算的阈值，再用独立样本逐一核对哪些汽车得以检出、哪些汽车转为漏检。\par
+
+{\noindent\fontsize{10}{15}\selectfont{\heiti 工具使用说明}\quad OpenAI Codex 辅助完成实验设计、脚本编写与运行、结果核对、绘图和报告撰写。\par}
+
+\begingroup
+\renewcommand{\refname}{参考文献}
+\ctexset{section={format=\raggedright\heiti\fontsize{12.5}{17}\selectfont,beforeskip=5pt,afterskip=3pt}}
+\fontsize{9.5}{12}\selectfont
+\setlength{\parskip}{0pt}
+\let\originalbib\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbib{#1}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
